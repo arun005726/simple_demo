@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gold Shop Calculator</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#f5f5f5;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        min-height:100vh;
+    }
+
+    .card{
+        background:white;
+        width:400px;
+        padding:25px;
+        border-radius:12px;
+        box-shadow:0 0 15px rgba(0,0,0,.15);
+    }
+
+    h2{
+        text-align:center;
+        color:#b8860b;
+    }
+
+    label{
+        font-weight:bold;
+        display:block;
+        margin-top:15px;
+    }
+
+    input{
+        width:100%;
+        padding:10px;
+        margin-top:5px;
+        border-radius:6px;
+        border:1px solid #ccc;
+        font-size:16px;
+        box-sizing:border-box;
+    }
+
+    button{
+        width:100%;
+        padding:12px;
+        margin-top:20px;
+        border:none;
+        background:#d4af37;
+        color:white;
+        font-size:17px;
+        border-radius:8px;
+        cursor:pointer;
+    }
+
+    button:hover{
+        background:#b8860b;
+    }
+
+    .result{
+        margin-top:25px;
+        background:#fafafa;
+        padding:15px;
+        border-radius:8px;
+        border:1px solid #ddd;
+    }
+
+    .result p{
+        margin:10px 0;
+        font-size:16px;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+<h2>💰 Gold Calculator</h2>
+
+<label>Final Amount (Including GST)</label>
+<input type="number" id="amount" value="50000">
+
+<label>Gold Rate (₹ / gram)</label>
+<input type="number" id="rate" value="13200">
+
+<label>GST (%)</label>
+<input type="number" id="gst" value="3">
+
+<label>Wastage (%)</label>
+<input type="number" id="wastage" value="10">
+
+<button onclick="calculate()">Calculate</button>
+
+<div class="result" id="output">
+
+<p>Results will appear here.</p>
+
+</div>
+
+</div>
+
+<script>
+
+function calculate(){
+
+    let finalAmount = parseFloat(document.getElementById("amount").value);
+    let goldRate = parseFloat(document.getElementById("rate").value);
+    let gst = parseFloat(document.getElementById("gst").value);
+    let wastage = parseFloat(document.getElementById("wastage").value);
+
+    let beforeGST = finalAmount/(1+gst/100);
+
+    let weightAfter = beforeGST/goldRate;
+
+    let weightBefore = weightAfter/(1+wastage/100);
+
+    let wastageGram = weightAfter-weightBefore;
+
+    document.getElementById("output").innerHTML=`
+
+    <p><b>Amount Before GST:</b> ₹${beforeGST.toFixed(2)}</p>
+
+    <p><b>Gold Weight Before Wastage:</b> ${weightBefore.toFixed(4)} g</p>
+
+    <p><b>Gold Weight After Wastage:</b> ${weightAfter.toFixed(4)} g</p>
+
+    <p><b>Wastage:</b> ${wastageGram.toFixed(4)} g</p>
+
+    `;
+
+}
+
+calculate();
+
+</script>
+
+</body>
+</html>

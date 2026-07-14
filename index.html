@@ -45,6 +45,7 @@ td{padding:8px;border-bottom:1px solid #ddd}
 <div class="result">
 <table>
 <tr><td>Amount Before GST</td><td id="beforeGST"></td></tr>
+<tr><td>GST Amount</td><td id="gstAmount"></td></tr>
 <tr><td>Gold Value</td><td id="goldValue"></td></tr>
 <tr><td>Making Charge</td><td id="makingCharge"></td></tr>
 <tr><td>Weight Before Wastage</td><td id="weightBefore"></td></tr>
@@ -67,6 +68,7 @@ function calc(){
 
  let makingCharge=0;
  let goldValue=beforeGST;
+ let gstAmount = finalAmount - beforeGST;
 
  if(mcType==="percent"){
    goldValue=beforeGST/(1+mcValue/100);
@@ -87,6 +89,7 @@ function calc(){
  let wastageGram=weightAfter-weightBefore;
 
  document.getElementById("beforeGST").innerHTML="₹"+beforeGST.toFixed(2);
+ document.getElementById("gstAmount").innerHTML = "₹" + gstAmount.toFixed(2);
  document.getElementById("goldValue").innerHTML="₹"+goldValue.toFixed(2);
  document.getElementById("makingCharge").innerHTML="₹"+makingCharge.toFixed(2);
  document.getElementById("weightBefore").innerHTML=weightBefore.toFixed(3)+" g";

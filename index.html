@@ -89,9 +89,9 @@ function calc(){
  document.getElementById("beforeGST").innerHTML="₹"+beforeGST.toFixed(2);
  document.getElementById("goldValue").innerHTML="₹"+goldValue.toFixed(2);
  document.getElementById("makingCharge").innerHTML="₹"+makingCharge.toFixed(2);
- document.getElementById("weightBefore").innerHTML=weightBefore.toFixed(4)+" g";
- document.getElementById("weightAfter").innerHTML=weightAfter.toFixed(4)+" g";
- document.getElementById("wastageGram").innerHTML=wastageGram.toFixed(4)+" g";
+ document.getElementById("weightBefore").innerHTML=weightBefore.toFixed(3)+" g";
+ document.getElementById("weightAfter").innerHTML=weightAfter.toFixed(3)+" g";
+ document.getElementById("wastageGram").innerHTML=wastageGram.toFixed(3)+" g";
 }
 document.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",calc));
 calc();
